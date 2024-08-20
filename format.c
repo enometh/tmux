@@ -4500,6 +4500,10 @@ format_log_debug(struct format_tree *ft, const char *prefix)
 {
 	if (log_get_level() == 0)
 		return;
+#if 0
+	extern int log_active_p(void);
+	if (! log_active_p()) return;
+#endif
 	format_each(ft, format_log_debug_cb, (void *)prefix);
 }
 
