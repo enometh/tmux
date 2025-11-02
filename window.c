@@ -3140,6 +3140,8 @@ window_pane_get_theme(struct window_pane *wp)
 void
 window_pane_send_theme_update(struct window_pane *wp)
 {
+  /* ;madhu 251103 ignore theme updates, these are buggy
+     return; */
 	enum client_theme	theme;
 
 	if (wp == NULL || window_pane_exited(wp))
